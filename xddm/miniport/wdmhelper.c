@@ -54,7 +54,7 @@ void QXLSetEvent(PVOID pEvent)
 ULONG QXLWaitForEvent(PVOID pEvent, PLARGE_INTEGER Timeout)
 {
     if(pEvent) {
-        return NT_SUCCESS(KeWaitForSingleObject(pEvent, Executive, KernelMode, TRUE, Timeout));
+        return NT_SUCCESS(KeWaitForSingleObject(pEvent, Executive, KernelMode, FALSE, Timeout));
     }
 
     return FALSE;
