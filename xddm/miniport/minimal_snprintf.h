@@ -1,6 +1,7 @@
 #ifndef MINIMAL_SNPRINTF_H
 #define MINIMAL_SNPRINTF_H
 
+#include <stddef.h>
 #include <stdarg.h>
 
 int snprintf(char *str, size_t count, const char *fmt, ...);
