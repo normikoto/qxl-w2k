@@ -570,9 +570,13 @@ void DestroyMemSlots(QXLExtension *dev)
 VP_STATUS InitMemSlots(QXLExtension *dev)
 {
 #if (WINVER < 0x0501) //Win2K
-    error = VideoPortAllocateBuffer(dev, dev->rom->slots_end * sizeof(MemSlot), &dev->mem_slots);
+    VP_STATUS error;
+
+    error = VideoPortAllocateBuffer(dev, dev->rom->slots_end * sizeof(MemSlot),
+                                    (PVOID *)&dev->mem_slots);
 
     if(!dev->mem_slots || error != NO_ERROR) {
+        DEBUG_PRINT((dev, 0, "%s: alloc mem failed\n", __FUNCTION__));
         return ERROR_NOT_ENOUGH_MEMORY;
     }
 #else
